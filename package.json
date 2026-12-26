@@ -1,0 +1,209 @@
+{
+  "name": "@waelio/locals",
+  "version": "0.1.0",
+  "description": "Framework-agnostic, zero-dependency 12-language UI translation files and lightweight helpers for all projects",
+  "type": "module",
+  "main": "./dist-cjs/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist-cjs/index.d.ts",
+        "default": "./dist-cjs/index.js"
+      },
+      "default": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "./locales/en": {
+      "import": {
+        "types": "./dist/locales/en.d.ts",
+        "default": "./dist/locales/en.js"
+      },
+      "require": {
+        "types": "./dist-cjs/locales/en.d.ts",
+        "default": "./dist-cjs/locales/en.js"
+      }
+    },
+    "./locales/ar": {
+      "import": {
+        "types": "./dist/locales/ar.d.ts",
+        "default": "./dist/locales/ar.js"
+      },
+      "require": {
+        "types": "./dist-cjs/locales/ar.d.ts",
+        "default": "./dist-cjs/locales/ar.js"
+      }
+    },
+    "./locales/de": {
+      "import": {
+        "types": "./dist/locales/de.d.ts",
+        "default": "./dist/locales/de.js"
+      },
+      "require": {
+        "types": "./dist-cjs/locales/de.d.ts",
+        "default": "./dist-cjs/locales/de.js"
+      }
+    },
+    "./locales/es": {
+      "import": {
+        "types": "./dist/locales/es.d.ts",
+        "default": "./dist/locales/es.js"
+      },
+      "require": {
+        "types": "./dist-cjs/locales/es.d.ts",
+        "default": "./dist-cjs/locales/es.js"
+      }
+    },
+    "./locales/fa": {
+      "import": {
+        "types": "./dist/locales/fa.d.ts",
+        "default": "./dist/locales/fa.js"
+      },
+      "require": {
+        "types": "./dist-cjs/locales/fa.d.ts",
+        "default": "./dist-cjs/locales/fa.js"
+      }
+    },
+    "./locales/he": {
+      "import": {
+        "types": "./dist/locales/he.d.ts",
+        "default": "./dist/locales/he.js"
+      },
+      "require": {
+        "types": "./dist-cjs/locales/he.d.ts",
+        "default": "./dist-cjs/locales/he.js"
+      }
+    },
+    "./locales/hi": {
+      "import": {
+        "types": "./dist/locales/hi.d.ts",
+        "default": "./dist/locales/hi.js"
+      },
+      "require": {
+        "types": "./dist-cjs/locales/hi.d.ts",
+        "default": "./dist-cjs/locales/hi.js"
+      }
+    },
+    "./locales/it": {
+      "import": {
+        "types": "./dist/locales/it.d.ts",
+        "default": "./dist/locales/it.js"
+      },
+      "require": {
+        "types": "./dist-cjs/locales/it.d.ts",
+        "default": "./dist-cjs/locales/it.js"
+      }
+    },
+    "./locales/ms": {
+      "import": {
+        "types": "./dist/locales/ms.d.ts",
+        "default": "./dist/locales/ms.js"
+      },
+      "require": {
+        "types": "./dist-cjs/locales/ms.d.ts",
+        "default": "./dist-cjs/locales/ms.js"
+      }
+    },
+    "./locales/ru": {
+      "import": {
+        "types": "./dist/locales/ru.d.ts",
+        "default": "./dist/locales/ru.js"
+      },
+      "require": {
+        "types": "./dist-cjs/locales/ru.d.ts",
+        "default": "./dist-cjs/locales/ru.js"
+      }
+    },
+    "./locales/tr": {
+      "import": {
+        "types": "./dist/locales/tr.d.ts",
+        "default": "./dist/locales/tr.js"
+      },
+      "require": {
+        "types": "./dist-cjs/locales/tr.d.ts",
+        "default": "./dist-cjs/locales/tr.js"
+      }
+    },
+    "./locales/uz": {
+      "import": {
+        "types": "./dist/locales/uz.d.ts",
+        "default": "./dist/locales/uz.js"
+      },
+      "require": {
+        "types": "./dist-cjs/locales/uz.d.ts",
+        "default": "./dist-cjs/locales/uz.js"
+      }
+    },
+    "./json/en.json": "./locales/en.json",
+    "./json/ar.json": "./locales/ar.json",
+    "./json/de.json": "./locales/de.json",
+    "./json/es.json": "./locales/es.json",
+    "./json/fa.json": "./locales/fa.json",
+    "./json/he.json": "./locales/he.json",
+    "./json/hi.json": "./locales/hi.json",
+    "./json/it.json": "./locales/it.json",
+    "./json/ms.json": "./locales/ms.json",
+    "./json/ru.json": "./locales/ru.json",
+    "./json/tr.json": "./locales/tr.json",
+    "./json/uz.json": "./locales/uz.json"
+  },
+  "files": [
+    "dist",
+    "dist-cjs",
+    "locales",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "generate:locales": "node scripts/generate-locales.mjs",
+    "clean": "node scripts/clean.mjs",
+    "prebuild": "npm run generate:locales && npm run clean",
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.cjs.json && node scripts/postbuild.mjs",
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run generate:locales && npm run typecheck && npm test && npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Waelio/locals.git"
+  },
+  "keywords": [
+    "i18n",
+    "locales",
+    "translations",
+    "rtl",
+    "multilingual",
+    "typescript",
+    "zero-dependency",
+    "waelio"
+  ],
+  "author": {
+    "name": "Wael Wahbeh",
+    "email": "wahbehw@gmail.com",
+    "url": "https://waelio.com"
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "bugs": {
+    "url": "https://github.com/Waelio/locals/issues"
+  },
+  "homepage": "https://github.com/Waelio/locals#readme",
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.2"
+  }
+}
